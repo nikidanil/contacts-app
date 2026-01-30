@@ -6,9 +6,8 @@ import { Breadcrumbs } from 'src/components/Breadcrumbs';
 
 export const Layout = () => {
 	const location = useLocation();
-	console.log('location', location);
+
 	const pathNames = location.pathname.split('/').filter((x) => x);
-	console.log('pathName', pathNames);
 
 	return (
 		<Container>

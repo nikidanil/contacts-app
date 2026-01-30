@@ -4,6 +4,8 @@ import {
 	AddContactInFavoriteAction,
 	SetContactsAction,
 	SetContactsOnGroupAction,
+	SetCurrentContactAction,
+	SetCurrentGroupAction,
 	SetFavoriteContactsAction,
 	SetGroupsAction,
 } from './types';
@@ -16,6 +18,16 @@ export const setContactsActionCreator = (contacts: Contact[]): SetContactsAction
 export const setGroupsActionCreator = (groups: Group[]): SetGroupsAction => ({
 	type: ACTION.SET_GROUPS,
 	payload: groups,
+});
+
+export const setCurrentContactActionCreator = (contact: Contact): SetCurrentContactAction => ({
+	type: ACTION.SET_CURRENT_CONTACT,
+	payload: contact,
+});
+
+export const setCurrentGroupActionCreator = (group: Group): SetCurrentGroupAction => ({
+	type: ACTION.SET_CURRENT_GROUP,
+	payload: group,
 });
 
 export const setContactsOnGroupActionCreator = (groupId: Group['id']): SetContactsOnGroupAction => ({

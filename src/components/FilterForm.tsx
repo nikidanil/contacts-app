@@ -5,8 +5,8 @@ import { FormikConfig } from 'formik/dist/types';
 import { GroupContactsDto } from 'src/types/dto/GroupContactsDto';
 
 export interface FilterFormValues {
-	name: string;
-	groupId: string;
+	name: string | '';
+	groupId: string | '';
 }
 
 interface FilterFormProps extends FormikConfig<Partial<FilterFormValues>> {

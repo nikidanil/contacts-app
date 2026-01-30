@@ -1,9 +1,16 @@
 import { BASE_URL } from 'src/constants/api';
 import { setErrorActionCreator, setLoadingActionCreator } from '../appActions';
-import { setContactsActionCreator } from './actions';
+import {
+	setContactsActionCreator,
+	setContactsOnGroupActionCreator,
+	setCurrentContactActionCreator,
+	setCurrentGroupActionCreator,
+	setGroupsActionCreator,
+} from './actions';
 import { ThunkAction } from 'redux-thunk';
 import { RootState } from 'src/redux/store';
 import { ProjectActions } from '../types';
+import { Contact, Group } from 'src/redux/reducers/types';
 
 export const fetchContacts = (): ThunkAction<void, RootState, void, ProjectActions> => async (dispatch) => {
 	dispatch(setLoadingActionCreator(true));
@@ -20,12 +27,29 @@ export const fetchContacts = (): ThunkAction<void, RootState, void, ProjectActio
 	}
 };
 
+export const fetchContactById =
+	(contactId: Contact['id']): ThunkAction<void, RootState, void, ProjectActions> =>
+	async (dispatch) => {
+		dispatch(setLoadingActionCreator(true));
+		try {
+			const response = await fetch(`${BASE_URL}/contacts/${contactId}`);
+			const contact = await response.json();
+			dispatch(setCurrentContactActionCreator(contact));
+		} catch (error) {
+			if (error instanceof Error) {
+				dispatch(setErrorActionCreator(error.message));
+			}
+		} finally {
+			dispatch(setLoadingActionCreator(false));
+		}
+	};
+
 export const fetchGroups = (): ThunkAction<void, RootState, void, ProjectActions> => async (dispatch) => {
 	dispatch(setLoadingActionCreator(true));
 	try {
 		const response = await fetch(`${BASE_URL}/groups`);
 		const groups = await response.json();
-		dispatch(setContactsActionCreator(groups));
+		dispatch(setGroupsActionCreator(groups));
 	} catch (error) {
 		if (error instanceof Error) {
 			dispatch(setErrorActionCreator(error.message));
@@ -34,3 +58,21 @@ export const fetchGroups = (): ThunkAction<void, RootState, void, ProjectActions
 		dispatch(setLoadingActionCreator(false));
 	}
 };
+
+export const fetchGroupById =
+	(groupId: Group['id']): ThunkAction<void, RootState, void, ProjectActions> =>
+	async (dispatch) => {
+		dispatch(setLoadingActionCreator(true));
+		try {
+			const response = await fetch(`${BASE_URL}/groups/${groupId}`);
+			const group = await response.json();
+			dispatch(setCurrentGroupActionCreator(group));
+			dispatch(setContactsOnGroupActionCreator(groupId));
+		} catch (error) {
+			if (error instanceof Error) {
+				dispatch(setErrorActionCreator(error.message));
+			}
+		} finally {
+			dispatch(setLoadingActionCreator(false));
+		}
+	};

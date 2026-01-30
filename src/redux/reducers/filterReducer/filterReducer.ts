@@ -4,7 +4,7 @@ import { ACTION } from 'src/redux/actions/constantsActions';
 
 const initialState: FilterState = {
 	searchQuery: '',
-	filterContactsByGroup: null,
+	filterContactsByGroup: '',
 };
 
 export const filterReducer = (state = initialState, action: FilterActions) => {

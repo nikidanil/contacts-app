@@ -11,6 +11,16 @@ export type SetGroupsAction = {
 	payload: Group[];
 };
 
+export type SetCurrentContactAction = {
+	type: typeof ACTION.SET_CURRENT_CONTACT;
+	payload: Contact;
+};
+
+export type SetCurrentGroupAction = {
+	type: typeof ACTION.SET_CURRENT_GROUP;
+	payload: Group;
+};
+
 export type SetContactsOnGroupAction = {
 	type: typeof ACTION.SET_CONTACTS_ON_GROUP;
 	payload: Group['id'];
@@ -29,6 +39,8 @@ export type AddContactInFavoriteAction = {
 export type ContactsActions =
 	| SetContactsAction
 	| SetGroupsAction
+	| SetCurrentContactAction
+	| SetCurrentGroupAction
 	| SetContactsOnGroupAction
 	| SetFavoriteContactsAction
 	| AddContactInFavoriteAction;

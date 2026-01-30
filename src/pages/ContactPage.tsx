@@ -1,27 +1,38 @@
-import React, {FC, useEffect, useState} from 'react';
-import {CommonPageProps} from './types';
-import {Col, Row} from 'react-bootstrap';
-import {useParams} from 'react-router-dom';
-import {ContactDto} from 'src/types/dto/ContactDto';
-import {ContactCard} from 'src/components/ContactCard';
-import {Empty} from 'src/components/Empty';
+import { useEffect } from 'react';
+import { Col, Row } from 'react-bootstrap';
+import { useParams } from 'react-router-dom';
+import { ContactCard } from 'src/components/ContactCard';
+import { Empty } from 'src/components/Empty';
+import { useAppDispatch, useAppSelector } from 'src/redux/hooks';
+import { fetchContactById } from 'src/redux/actions/contactsActions/asyncActions';
+import { Contact } from 'src/redux/reducers/types';
+import { selectCurrentContact } from 'src/redux/selectors/contactsSelectors';
+import { selectError, selectLoading } from 'src/redux/selectors/appSelectors';
 
+export const ContactPage = () => {
+	const { contactId } = useParams<{ contactId: Contact['id'] }>();
+	const dispatch = useAppDispatch();
+	const currentContact = useAppSelector(selectCurrentContact);
+	const loading = useAppSelector(selectLoading);
+	const error = useAppSelector(selectError);
 
-export const ContactPage: FC<CommonPageProps> = ({
-  contactsState
-}) => {
-  const {contactId} = useParams<{ contactId: string }>();
-  const [contact, setContact] = useState<ContactDto>();
+	useEffect(() => {
+		if (contactId) {
+			dispatch(fetchContactById(contactId));
+		}
+	}, [contactId, dispatch]);
 
-  useEffect(() => {
-    setContact(() => contactsState[0].find(({id}) => id === contactId));
-  }, [contactId]);
+	if (loading) {
+		return <div>Loading...</div>;
+	}
 
-  return (
-    <Row xxl={3}>
-      <Col className={'mx-auto'}>
-        {contact ? <ContactCard contact={contact} /> : <Empty />}
-      </Col>
-    </Row>
-  );
+	if (error) {
+		return <div>Error</div>;
+	}
+
+	return (
+		<Row xxl={3}>
+			<Col className={'mx-auto'}>{currentContact ? <ContactCard contact={currentContact} /> : <Empty />}</Col>
+		</Row>
+	);
 };

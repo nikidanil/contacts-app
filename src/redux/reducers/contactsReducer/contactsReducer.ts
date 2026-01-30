@@ -4,9 +4,11 @@ import { ContactsActions } from 'src/redux/actions/contactsActions';
 
 const initialState: ContactsState = {
 	contacts: [],
+	currentContact: null,
 	contactsOnGroup: [],
 	favoriteContacts: [],
 	groups: [],
+	currentGroup: null,
 };
 
 export const contactsReducer = (state = initialState, action: ContactsActions): ContactsState => {
@@ -21,6 +23,18 @@ export const contactsReducer = (state = initialState, action: ContactsActions): 
 			return {
 				...state,
 				groups: action.payload,
+			};
+
+		case ACTION.SET_CURRENT_CONTACT:
+			return {
+				...state,
+				currentContact: action.payload,
+			};
+
+		case ACTION.SET_CURRENT_GROUP:
+			return {
+				...state,
+				currentGroup: action.payload,
 			};
 
 		case ACTION.SET_CONTACTS_ON_GROUP:

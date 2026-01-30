@@ -15,6 +15,10 @@ export const selectContacts = (state: RootState) => {
 
 export const selectContactsOnGroup = (state: RootState) => state.contacts.contactsOnGroup;
 
+export const selectCurrentContact = (state: RootState) => state.contacts.currentContact;
+
+export const selectCurrentGroup = (state: RootState) => state.contacts.currentGroup;
+
 export const selectFavoriteContacts = (state: RootState) => state.contacts.favoriteContacts;
 
-export const selecGroups = (state: RootState) => state.contacts.groups;
+export const selectGroups = (state: RootState) => state.contacts.groups;

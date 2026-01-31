@@ -63,6 +63,13 @@ export const contactsReducer = (state = initialState, action: ContactsActions): 
 				...state,
 				favoriteContacts: [...state.favoriteContacts, action.payload],
 			};
+		case ACTION.REMOVE_CONTACT_IN_FAVORITE:
+			return {
+				...state,
+				favoriteContacts: state.favoriteContacts.filter(
+					(favoriteContact) => favoriteContact.id !== action.payload,
+				),
+			};
 
 		default:
 			return state;

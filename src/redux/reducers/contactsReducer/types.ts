@@ -1,9 +1,9 @@
-import { Contact, Group } from '../types';
+import { Contact, FavoriteContact, Group } from '../types';
 
 export type ContactsState = {
 	contacts: Contact[] | [];
 	currentContact: Contact | null;
-	favoriteContacts: Contact[] | [];
+	favoriteContacts: FavoriteContact[];
 	contactsOnGroup: Contact[] | [];
 	groups: Group[] | [];
 	currentGroup: Group | null;

@@ -400,5 +400,27 @@
 				"6d71425d-fd8c-4f6e-a676-f4191ec5e901"
 			]
 		}
+	],
+	"favorite": [
+		{
+			"id": "0fc3c0ea-0e30-439b-bf2d-393e044788b2",
+			"contactId": "0fc3c0ea-0e30-439b-bf2d-393e044788b2"
+		},
+		{
+			"id": "08b8735f-c1b6-4029-a96b-3d3e91869727",
+			"contactId": "08b8735f-c1b6-4029-a96b-3d3e91869727"
+		},
+		{
+			"id": "9dd3369c-e35e-4cff-922c-a3dd16cc475a",
+			"contactId": "9dd3369c-e35e-4cff-922c-a3dd16cc475a"
+		},
+		{
+			"id": "f70f71ac-937a-44a4-b7cc-654ba4a1b915",
+			"contactId": "f70f71ac-937a-44a4-b7cc-654ba4a1b915"
+		},
+		{
+			"id": "6d71425d-fd8c-4f6e-a676-f4191ec5e901",
+			"contactId": "6d71425d-fd8c-4f6e-a676-f4191ec5e901"
+		}
 	]
 }

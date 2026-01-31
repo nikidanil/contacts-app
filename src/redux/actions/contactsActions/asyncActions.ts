@@ -5,6 +5,7 @@ import {
 	setContactsOnGroupActionCreator,
 	setCurrentContactActionCreator,
 	setCurrentGroupActionCreator,
+	setFavoriteContactsActionCreator,
 	setGroupsActionCreator,
 } from './actions';
 import { ThunkAction } from 'redux-thunk';
@@ -76,3 +77,18 @@ export const fetchGroupById =
 			dispatch(setLoadingActionCreator(false));
 		}
 	};
+
+export const fetchFavorite = (): ThunkAction<void, RootState, void, ProjectActions> => async (dispatch) => {
+	dispatch(setLoadingActionCreator(true));
+	try {
+		const response = await fetch(`${BASE_URL}/favorite`);
+		const groups = await response.json();
+		dispatch(setFavoriteContactsActionCreator(groups));
+	} catch (error) {
+		if (error instanceof Error) {
+			dispatch(setErrorActionCreator(error.message));
+		}
+	} finally {
+		dispatch(setLoadingActionCreator(false));
+	}
+};

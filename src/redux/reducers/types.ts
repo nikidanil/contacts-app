@@ -14,3 +14,8 @@ export interface Group {
 	photo: string;
 	contactIds: Contact['id'][];
 }
+
+export interface FavoriteContact {
+	id: string;
+	contactId: Contact['id'];
+}

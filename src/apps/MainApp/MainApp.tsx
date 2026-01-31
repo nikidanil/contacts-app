@@ -5,7 +5,7 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { Layout } from 'src/components/Layout';
 import { ContactListPage, GroupPage, ContactPage, FavoritListPage, GroupListPage } from 'src/pages';
 import { useAppDispatch } from 'src/redux/hooks';
-import { fetchContacts, fetchGroups } from 'src/redux/actions/contactsActions/asyncActions';
+import { fetchContacts, fetchFavorite, fetchGroups } from 'src/redux/actions/contactsActions/asyncActions';
 
 export const MainApp = () => {
 	const dispatch = useAppDispatch();
@@ -13,6 +13,7 @@ export const MainApp = () => {
 	useEffect(() => {
 		dispatch(fetchContacts());
 		dispatch(fetchGroups());
+		dispatch(fetchFavorite());
 	}, [dispatch]);
 
 	return (
@@ -29,16 +30,7 @@ export const MainApp = () => {
 							<Route index element={<GroupListPage />} />
 							<Route path=':groupId' element={<GroupPage />} />
 						</Route>
-						{/* <Route
-							path='favorit'
-							element={
-								<FavoritListPage
-									contactsState={contactsState}
-									favoriteContactsState={favoriteContactsState}
-									groupContactsState={groupContactsState}
-								/>
-							}
-						/> */}
+						<Route path='favorit' element={<FavoritListPage />} />
 					</Route>
 				</Routes>
 			</BrowserRouter>

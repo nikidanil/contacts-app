@@ -1,4 +1,4 @@
-import { Contact, Group } from 'src/redux/reducers/types';
+import { Contact, FavoriteContact, Group } from 'src/redux/reducers/types';
 import { ACTION } from '../constantsActions';
 
 export type SetContactsAction = {
@@ -28,12 +28,17 @@ export type SetContactsOnGroupAction = {
 
 export type SetFavoriteContactsAction = {
 	type: typeof ACTION.SET_FAVORITE_CONTACTS;
-	payload: Contact[];
+	payload: FavoriteContact[];
 };
 
 export type AddContactInFavoriteAction = {
 	type: typeof ACTION.ADD_CONTACT_IN_FAVORITE;
-	payload: Contact;
+	payload: FavoriteContact;
+};
+
+export type RemoveContactInFavoriteAction = {
+	type: typeof ACTION.REMOVE_CONTACT_IN_FAVORITE;
+	payload: FavoriteContact['id'];
 };
 
 export type ContactsActions =
@@ -43,4 +48,5 @@ export type ContactsActions =
 	| SetCurrentGroupAction
 	| SetContactsOnGroupAction
 	| SetFavoriteContactsAction
-	| AddContactInFavoriteAction;
+	| AddContactInFavoriteAction
+	| RemoveContactInFavoriteAction;

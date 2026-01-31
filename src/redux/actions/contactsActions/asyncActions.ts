@@ -7,11 +7,13 @@ import {
 	setCurrentGroupActionCreator,
 	setFavoriteContactsActionCreator,
 	setGroupsActionCreator,
+	addContactInFavoriteActionCreator,
+	removeContactInFavoriteActionCreator,
 } from './actions';
 import { ThunkAction } from 'redux-thunk';
 import { RootState } from 'src/redux/store';
 import { ProjectActions } from '../types';
-import { Contact, Group } from 'src/redux/reducers/types';
+import { Contact, FavoriteContact, Group } from 'src/redux/reducers/types';
 
 export const fetchContacts = (): ThunkAction<void, RootState, void, ProjectActions> => async (dispatch) => {
 	dispatch(setLoadingActionCreator(true));
@@ -82,8 +84,8 @@ export const fetchFavorite = (): ThunkAction<void, RootState, void, ProjectActio
 	dispatch(setLoadingActionCreator(true));
 	try {
 		const response = await fetch(`${BASE_URL}/favorite`);
-		const groups = await response.json();
-		dispatch(setFavoriteContactsActionCreator(groups));
+		const favoriteContacts = await response.json();
+		dispatch(setFavoriteContactsActionCreator(favoriteContacts));
 	} catch (error) {
 		if (error instanceof Error) {
 			dispatch(setErrorActionCreator(error.message));
@@ -92,3 +94,40 @@ export const fetchFavorite = (): ThunkAction<void, RootState, void, ProjectActio
 		dispatch(setLoadingActionCreator(false));
 	}
 };
+
+export const addContactToFavorite =
+	(contact: Contact): ThunkAction<void, RootState, void, ProjectActions> =>
+	async (dispatch) => {
+		try {
+			const response = await fetch(`${BASE_URL}/favorite`, {
+				method: 'POST',
+				headers: {
+					'Content-Type': 'application/json',
+				},
+				body: JSON.stringify(contact),
+			});
+			const newFavoriteContact = await response.json();
+
+			dispatch(addContactInFavoriteActionCreator(newFavoriteContact));
+		} catch (error) {
+			if (error instanceof Error) {
+				dispatch(setErrorActionCreator(error.message));
+			}
+		}
+	};
+
+export const removeContactFromFavorite =
+	(favoriteContactId: FavoriteContact['id']): ThunkAction<void, RootState, void, ProjectActions> =>
+	async (dispatch) => {
+		try {
+			await fetch(`${BASE_URL}/favorite/${favoriteContactId}`, {
+				method: 'DELETE',
+			});
+
+			dispatch(removeContactInFavoriteActionCreator(favoriteContactId));
+		} catch (error) {
+			if (error instanceof Error) {
+				dispatch(setErrorActionCreator(error.message));
+			}
+		}
+	};

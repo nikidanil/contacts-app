@@ -14,11 +14,11 @@ export const selectContacts = (state: RootState) => {
 };
 
 export const selectFavoriteContacts = (state: RootState) => {
-	const { contacts, favoriteContacts } = state.contacts;
+	const { contacts } = state.contacts;
 
-	const favoriteContactIds = favoriteContacts.map((item) => item.contactId);
+	const favoriteContacts = contacts.filter((contact) => contact.isFavorite === true);
 
-	return contacts.filter((contact) => favoriteContactIds.includes(contact.id));
+	return favoriteContacts;
 };
 
 export const selectContactsOnGroup = (state: RootState) => state.contacts.contactsOnGroup;

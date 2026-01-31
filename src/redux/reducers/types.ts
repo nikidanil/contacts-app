@@ -5,6 +5,7 @@ export interface Contact {
 	name: string;
 	phone: string;
 	photo: string;
+	isFavorite: boolean;
 }
 
 export interface Group {
@@ -13,9 +14,4 @@ export interface Group {
 	description: string;
 	photo: string;
 	contactIds: Contact['id'][];
-}
-
-export interface FavoriteContact {
-	id: string;
-	contactId: Contact['id'];
 }

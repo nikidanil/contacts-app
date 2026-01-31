@@ -6,7 +6,6 @@ const initialState: ContactsState = {
 	contacts: [],
 	currentContact: null,
 	contactsOnGroup: [],
-	favoriteContacts: [],
 	groups: [],
 	currentGroup: null,
 };
@@ -52,22 +51,11 @@ export const contactsReducer = (state = initialState, action: ContactsActions): 
 				}),
 			};
 
-		case ACTION.SET_FAVORITE_CONTACTS:
+		case ACTION.TOGGLE_CONTACT_IN_FAVORITE:
 			return {
 				...state,
-				favoriteContacts: action.payload,
-			};
-
-		case ACTION.ADD_CONTACT_IN_FAVORITE:
-			return {
-				...state,
-				favoriteContacts: [...state.favoriteContacts, action.payload],
-			};
-		case ACTION.REMOVE_CONTACT_IN_FAVORITE:
-			return {
-				...state,
-				favoriteContacts: state.favoriteContacts.filter(
-					(favoriteContact) => favoriteContact.id !== action.payload,
+				contacts: state.contacts.map((contact) =>
+					contact.id === action.payload.id ? action.payload : contact,
 				),
 			};
 

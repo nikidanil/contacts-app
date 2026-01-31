@@ -5,15 +5,13 @@ import {
 	setContactsOnGroupActionCreator,
 	setCurrentContactActionCreator,
 	setCurrentGroupActionCreator,
-	setFavoriteContactsActionCreator,
 	setGroupsActionCreator,
-	addContactInFavoriteActionCreator,
-	removeContactInFavoriteActionCreator,
+	toggleContactInFavoriteActionCreator,
 } from './actions';
 import { ThunkAction } from 'redux-thunk';
 import { RootState } from 'src/redux/store';
 import { ProjectActions } from '../types';
-import { Contact, FavoriteContact, Group } from 'src/redux/reducers/types';
+import { Contact, Group } from 'src/redux/reducers/types';
 
 export const fetchContacts = (): ThunkAction<void, RootState, void, ProjectActions> => async (dispatch) => {
 	dispatch(setLoadingActionCreator(true));
@@ -80,51 +78,19 @@ export const fetchGroupById =
 		}
 	};
 
-export const fetchFavorite = (): ThunkAction<void, RootState, void, ProjectActions> => async (dispatch) => {
-	dispatch(setLoadingActionCreator(true));
-	try {
-		const response = await fetch(`${BASE_URL}/favorite`);
-		const favoriteContacts = await response.json();
-		dispatch(setFavoriteContactsActionCreator(favoriteContacts));
-	} catch (error) {
-		if (error instanceof Error) {
-			dispatch(setErrorActionCreator(error.message));
-		}
-	} finally {
-		dispatch(setLoadingActionCreator(false));
-	}
-};
-
-export const addContactToFavorite =
-	(contact: Contact): ThunkAction<void, RootState, void, ProjectActions> =>
+export const toggleContactToFavorite =
+	(contactId: Contact['id'], isFavorite: boolean): ThunkAction<void, RootState, void, ProjectActions> =>
 	async (dispatch) => {
 		try {
-			const response = await fetch(`${BASE_URL}/favorite`, {
-				method: 'POST',
+			const response = await fetch(`${BASE_URL}/contacts/${contactId}`, {
+				method: 'PATCH',
 				headers: {
 					'Content-Type': 'application/json',
 				},
-				body: JSON.stringify(contact),
+				body: JSON.stringify({ isFavorite }),
 			});
-			const newFavoriteContact = await response.json();
-
-			dispatch(addContactInFavoriteActionCreator(newFavoriteContact));
-		} catch (error) {
-			if (error instanceof Error) {
-				dispatch(setErrorActionCreator(error.message));
-			}
-		}
-	};
-
-export const removeContactFromFavorite =
-	(favoriteContactId: FavoriteContact['id']): ThunkAction<void, RootState, void, ProjectActions> =>
-	async (dispatch) => {
-		try {
-			await fetch(`${BASE_URL}/favorite/${favoriteContactId}`, {
-				method: 'DELETE',
-			});
-
-			dispatch(removeContactInFavoriteActionCreator(favoriteContactId));
+			const updatedContact = await response.json();
+			dispatch(toggleContactInFavoriteActionCreator(updatedContact));
 		} catch (error) {
 			if (error instanceof Error) {
 				dispatch(setErrorActionCreator(error.message));

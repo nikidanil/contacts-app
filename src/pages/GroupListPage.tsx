@@ -1,10 +1,9 @@
 import { Col, Row } from 'react-bootstrap';
 import { GroupContactsCard } from 'src/components/GroupContactsCard';
-import { useAppSelector } from 'src/redux/hooks';
-import { selectGroups } from 'src/redux/selectors/contactsSelectors';
+import { useGetGroupsQuery } from 'src/redux/groups';
 
 export const GroupListPage = () => {
-	const groups = useAppSelector(selectGroups);
+	const { data: groups = [] } = useGetGroupsQuery();
 
 	return (
 		<Row xxl={4}>

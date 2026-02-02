@@ -1,15 +1,16 @@
-import { applyMiddleware, combineReducers, createStore } from 'redux';
-import { filterReducer } from './reducers/filterReducer';
-import { contactsReducer } from './reducers/contactsReducer';
-import { appReducer } from './reducers/appReducer';
-import { thunk } from 'redux-thunk';
+import { configureStore } from '@reduxjs/toolkit';
+import contactsReducer from './contacts';
+import { contactsMiddleware, contactsReducerPath } from './contacts';
+import { groupReducerPath, groupsMiddleware } from './groups';
+import groupsReducer from './groups';
 
-const rootReducer = combineReducers({
-	app: appReducer,
-	contacts: contactsReducer,
-	filter: filterReducer,
+export const store = configureStore({
+	reducer: {
+		[contactsReducerPath]: contactsReducer,
+		[groupReducerPath]: groupsReducer,
+	},
+	middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(contactsMiddleware, groupsMiddleware),
 });
 
-export const store = createStore(rootReducer, undefined, applyMiddleware(thunk));
-
-export type RootState = ReturnType<typeof rootReducer>;
+export type RootState = ReturnType<typeof store.getState>;
+export type AppDispatch = typeof store.dispatch;

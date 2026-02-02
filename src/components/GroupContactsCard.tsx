@@ -1,7 +1,7 @@
 import { memo } from 'react';
 import { Card } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
-import { Group } from 'src/redux/reducers/types';
+import { Group } from 'src/redux/groups/api';
 interface GroupContactsCardProps {
 	groupContacts: Group;
 	withLink?: boolean;

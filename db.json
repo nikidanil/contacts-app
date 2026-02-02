@@ -26,7 +26,7 @@
       "name": "Arlie Bruen",
       "phone": "545.338.7920",
       "photo": "/images/id-339-200-300.jpg",
-      "isFavorite": false
+      "isFavorite": true
     },
     {
       "id": "08b8735f-c1b6-4029-a96b-3d3e91869727",
@@ -53,7 +53,7 @@
       "name": "Cara Kutch",
       "phone": "620.649.7734 x8762",
       "photo": "/images/id-419-200-300.jpg",
-      "isFavorite": false
+      "isFavorite": true
     },
     {
       "id": "6d71425d-fd8c-4f6e-a676-f4191ec5e901",
@@ -107,7 +107,7 @@
       "name": "Esmeralda Smitham",
       "phone": "1-935-199-5444",
       "photo": "/images/id-159-200-300.jpg",
-      "isFavorite": false
+      "isFavorite": true
     },
     {
       "id": "2a545508-7e95-4b8e-a827-603dbae0c81f",

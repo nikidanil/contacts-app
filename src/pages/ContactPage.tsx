@@ -1,32 +1,25 @@
-import { useEffect } from 'react';
 import { Col, Row } from 'react-bootstrap';
 import { useParams } from 'react-router-dom';
 import { ContactCard } from 'src/components/ContactCard';
 import { Empty } from 'src/components/Empty';
-import { useAppDispatch, useAppSelector } from 'src/redux/hooks';
-import { fetchContactById } from 'src/redux/actions/contactsActions/asyncActions';
-import { Contact } from 'src/redux/reducers/types';
-import { selectCurrentContact } from 'src/redux/selectors/contactsSelectors';
-import { selectError, selectLoading } from 'src/redux/selectors/appSelectors';
+import { useGetContactByIdQuery } from 'src/redux/contacts';
+import { Contact } from 'src/redux/contacts/api';
 
 export const ContactPage = () => {
 	const { contactId } = useParams<{ contactId: Contact['id'] }>();
-	const dispatch = useAppDispatch();
-	const currentContact = useAppSelector(selectCurrentContact);
-	const loading = useAppSelector(selectLoading);
-	const error = useAppSelector(selectError);
+	const {
+		data: currentContact,
+		isLoading,
+		isError,
+	} = useGetContactByIdQuery(contactId || '', {
+		skip: !contactId,
+	});
 
-	useEffect(() => {
-		if (contactId) {
-			dispatch(fetchContactById(contactId));
-		}
-	}, [contactId, dispatch]);
-
-	if (loading) {
+	if (isLoading) {
 		return <div>Loading...</div>;
 	}
 
-	if (error) {
+	if (isError) {
 		return <div>Error</div>;
 	}
 

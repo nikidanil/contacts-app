@@ -2,7 +2,7 @@ import { Formik } from 'formik';
 import { Button, Col, Form, InputGroup, Row } from 'react-bootstrap';
 import { memo } from 'react';
 import { FormikConfig } from 'formik/dist/types';
-import { Group } from 'src/redux/reducers/types';
+import { Group } from 'src/redux/groups/api';
 
 export interface FilterFormValues {
 	name: string | '';

@@ -1,44 +1,40 @@
-import { useEffect } from 'react';
 import { Col, Row } from 'react-bootstrap';
 import { useParams } from 'react-router-dom';
 import { GroupContactsCard } from 'src/components/GroupContactsCard';
 import { Empty } from 'src/components/Empty';
 import { ContactCard } from 'src/components/ContactCard';
-import { useAppDispatch, useAppSelector } from 'src/redux/hooks';
-import { selectContactsOnGroup, selectCurrentGroup } from 'src/redux/selectors/contactsSelectors';
-import { selectError, selectLoading } from 'src/redux/selectors/appSelectors';
-import { fetchGroupById } from 'src/redux/actions/contactsActions/asyncActions';
+import { useGetGroupByIdQuery } from 'src/redux/groups';
+import { useGetContactsQuery } from 'src/redux/contacts';
 
 export const GroupPage = () => {
 	const { groupId } = useParams<{ groupId: string }>();
-	const dispatch = useAppDispatch();
-	const currentGroup = useAppSelector(selectCurrentGroup);
-	const contactsOnCurrentGroup = useAppSelector(selectContactsOnGroup);
-	const loading = useAppSelector(selectLoading);
-	const error = useAppSelector(selectError);
+	const {
+		data: group,
+		isLoading,
+		isError,
+	} = useGetGroupByIdQuery(groupId || '', {
+		skip: !groupId,
+	});
+	const { data: contacts = [] } = useGetContactsQuery(undefined, { skip: !group });
 
-	useEffect(() => {
-		if (groupId) {
-			dispatch(fetchGroupById(groupId));
-		}
-	}, [dispatch, groupId]);
+	const contactsOnCurrentGroup = group ? contacts.filter((c) => group.contactIds.includes(c.id)) : [];
 
-	if (loading) {
+	if (isLoading) {
 		return <div>Loading...</div>;
 	}
 
-	if (error) {
+	if (isError) {
 		return <div>Error</div>;
 	}
 
 	return (
 		<Row className='g-4'>
-			{currentGroup ? (
+			{group ? (
 				<>
 					<Col xxl={12}>
 						<Row xxl={3}>
 							<Col className='mx-auto'>
-								<GroupContactsCard groupContacts={currentGroup} />
+								<GroupContactsCard groupContacts={group} />
 							</Col>
 						</Row>
 					</Col>

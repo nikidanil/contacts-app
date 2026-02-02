@@ -1,4 +1,4 @@
-import { Contact, Group } from 'src/redux/reducers/types';
+import { Contact, Group } from 'src/store/reducers/types';
 import { ACTION } from '../constantsActions';
 import {
 	SetContactsAction,

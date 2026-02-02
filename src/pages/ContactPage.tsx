@@ -3,11 +3,11 @@ import { Col, Row } from 'react-bootstrap';
 import { useParams } from 'react-router-dom';
 import { ContactCard } from 'src/components/ContactCard';
 import { Empty } from 'src/components/Empty';
-import { useAppDispatch, useAppSelector } from 'src/redux/hooks';
-import { fetchContactById } from 'src/redux/actions/contactsActions/asyncActions';
-import { Contact } from 'src/redux/reducers/types';
-import { selectCurrentContact } from 'src/redux/selectors/contactsSelectors';
-import { selectError, selectLoading } from 'src/redux/selectors/appSelectors';
+import { useAppDispatch, useAppSelector } from 'src/hooks/reduxHooks';
+import { fetchContactById } from 'src/store/actions/contactsActions/asyncActions';
+import { Contact } from 'src/store/reducers/types';
+import { selectCurrentContact } from 'src/store/selectors/contactsSelectors';
+import { selectError, selectLoading } from 'src/store/selectors/appSelectors';
 
 export const ContactPage = () => {
 	const { contactId } = useParams<{ contactId: Contact['id'] }>();

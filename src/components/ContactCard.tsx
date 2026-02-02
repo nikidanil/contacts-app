@@ -1,8 +1,8 @@
 import { Card, ListGroup, Button } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
-import { toggleContactToFavorite } from 'src/redux/actions/contactsActions/asyncActions';
-import { useAppDispatch } from 'src/redux/hooks';
-import { Contact } from 'src/redux/reducers/types';
+import { toggleContactToFavorite } from 'src/store/actions/contactsActions/asyncActions';
+import { useAppDispatch } from 'src/hooks/reduxHooks';
+import { Contact } from 'src/store/reducers/types';
 
 interface ContactCardProps {
 	contact: Contact;

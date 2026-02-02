@@ -4,10 +4,10 @@ import { useParams } from 'react-router-dom';
 import { GroupContactsCard } from 'src/components/GroupContactsCard';
 import { Empty } from 'src/components/Empty';
 import { ContactCard } from 'src/components/ContactCard';
-import { useAppDispatch, useAppSelector } from 'src/redux/hooks';
-import { selectContactsOnGroup, selectCurrentGroup } from 'src/redux/selectors/contactsSelectors';
-import { selectError, selectLoading } from 'src/redux/selectors/appSelectors';
-import { fetchGroupById } from 'src/redux/actions/contactsActions/asyncActions';
+import { useAppDispatch, useAppSelector } from 'src/hooks/reduxHooks';
+import { selectContactsOnGroup, selectCurrentGroup } from 'src/store/selectors/contactsSelectors';
+import { selectError, selectLoading } from 'src/store/selectors/appSelectors';
+import { fetchGroupById } from 'src/store/actions/contactsActions/asyncActions';
 
 export const GroupPage = () => {
 	const { groupId } = useParams<{ groupId: string }>();

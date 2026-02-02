@@ -1,4 +1,4 @@
-import { RootState } from 'src/redux/store';
+import { RootState } from 'src/store/store';
 
 export const selectLoading = (state: RootState) => state.app.loading;
 

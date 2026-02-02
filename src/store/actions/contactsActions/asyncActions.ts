@@ -9,9 +9,9 @@ import {
 	toggleContactInFavoriteActionCreator,
 } from './actions';
 import { ThunkAction } from 'redux-thunk';
-import { RootState } from 'src/redux/store';
+import { RootState } from 'src/store/store';
 import { ProjectActions } from '../types';
-import { Contact, Group } from 'src/redux/reducers/types';
+import { Contact, Group } from 'src/store/reducers/types';
 
 export const fetchContacts = (): ThunkAction<void, RootState, void, ProjectActions> => async (dispatch) => {
 	dispatch(setLoadingActionCreator(true));

@@ -1,6 +1,14 @@
-import { ACTION } from 'src/redux/actions/constantsActions';
-import { ContactsState } from './types';
-import { ContactsActions } from 'src/redux/actions/contactsActions';
+import { ACTION } from 'src/store/actions/constantsActions';
+import { ContactsActions } from 'src/store/actions/contactsActions';
+import { Contact, Group } from '../types';
+
+export type ContactsState = {
+	contacts: Contact[] | [];
+	currentContact: Contact | null;
+	contactsOnGroup: Contact[] | [];
+	groups: Group[] | [];
+	currentGroup: Group | null;
+};
 
 const initialState: ContactsState = {
 	contacts: [],

@@ -4,8 +4,8 @@ import { ThemeProvider } from 'react-bootstrap';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { Layout } from 'src/components/Layout';
 import { ContactListPage, GroupPage, ContactPage, FavoritListPage, GroupListPage } from 'src/pages';
-import { useAppDispatch } from 'src/redux/hooks';
-import { fetchContacts, fetchGroups } from 'src/redux/actions/contactsActions/asyncActions';
+import { useAppDispatch } from 'src/hooks/reduxHooks';
+import { fetchContacts, fetchGroups } from 'src/store/actions/contactsActions/asyncActions';
 
 export const MainApp = () => {
 	const dispatch = useAppDispatch();

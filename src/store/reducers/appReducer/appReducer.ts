@@ -1,6 +1,10 @@
-import { ACTION } from 'src/redux/actions/constantsActions';
-import { AppState } from './types';
-import { AppActions } from 'src/redux/actions/appActions';
+import { ACTION } from 'src/store/actions/constantsActions';
+import { AppActions } from 'src/store/actions/appActions';
+
+export type AppState = {
+	loading: boolean;
+	error: string | null;
+};
 
 const initialState: AppState = {
 	loading: false,

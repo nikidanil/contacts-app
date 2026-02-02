@@ -1,6 +1,11 @@
-import { FilterActions } from 'src/redux/actions/filterActions';
-import { FilterState } from './types';
-import { ACTION } from 'src/redux/actions/constantsActions';
+import { FilterActions } from 'src/store/actions/filterActions';
+import { ACTION } from 'src/store/actions/constantsActions';
+import { Group } from '../types';
+
+export type FilterState = {
+	searchQuery: string;
+	filterContactsByGroup: Group['id'] | '';
+};
 
 const initialState: FilterState = {
 	searchQuery: '',

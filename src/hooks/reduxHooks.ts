@@ -1,6 +1,6 @@
 import { TypedUseSelectorHook, useDispatch, useSelector } from 'react-redux';
-import { ProjectActions } from './actions/types';
-import { RootState } from './store';
+import { ProjectActions } from '../store/actions/types';
+import { RootState } from '../store/store';
 import { ThunkDispatch } from 'redux-thunk';
 
 export const useAppDispatch = useDispatch<ThunkDispatch<RootState, void, ProjectActions>>;

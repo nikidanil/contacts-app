@@ -1,7 +1,7 @@
 import { Col, Row } from 'react-bootstrap';
 import { ContactCard } from 'src/components/ContactCard';
 import { useAppSelector } from 'src/hooks/reduxHooks';
-import { selectFavoriteContacts } from 'src/store/selectors/contactsSelectors';
+import { selectFavoriteContacts } from 'src/store/selectors';
 
 export const FavoritListPage = () => {
 	const favoriteContacts = useAppSelector(selectFavoriteContacts);

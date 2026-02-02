@@ -2,9 +2,9 @@ import { Col, Row } from 'react-bootstrap';
 import { ContactCard } from 'src/components/ContactCard';
 import { FilterForm, FilterFormValues } from 'src/components/FilterForm';
 import { useAppDispatch, useAppSelector } from 'src/hooks/reduxHooks';
-import { selectContacts, selectGroups } from 'src/store/selectors/contactsSelectors';
 import { setFilterContactsByGroupActionCreator, setSearchQueryActionCreator } from 'src/store/actions/filterActions';
 import { setContactsOnGroupActionCreator } from 'src/store/actions/contactsActions';
+import { selectContacts, selectGroups } from 'src/store/selectors';
 
 export const ContactListPage = () => {
 	const contacts = useAppSelector(selectContacts);

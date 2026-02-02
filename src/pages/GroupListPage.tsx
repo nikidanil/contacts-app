@@ -1,7 +1,7 @@
 import { Col, Row } from 'react-bootstrap';
 import { GroupContactsCard } from 'src/components/GroupContactsCard';
 import { useAppSelector } from 'src/hooks/reduxHooks';
-import { selectGroups } from 'src/store/selectors/contactsSelectors';
+import { selectGroups } from 'src/store/selectors';
 
 export const GroupListPage = () => {
 	const groups = useAppSelector(selectGroups);

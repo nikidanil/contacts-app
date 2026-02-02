@@ -6,8 +6,7 @@ import { Empty } from 'src/components/Empty';
 import { useAppDispatch, useAppSelector } from 'src/hooks/reduxHooks';
 import { fetchContactById } from 'src/store/actions/contactsActions/asyncActions';
 import { Contact } from 'src/store/reducers/types';
-import { selectCurrentContact } from 'src/store/selectors/contactsSelectors';
-import { selectError, selectLoading } from 'src/store/selectors/appSelectors';
+import { selectCurrentContact, selectError, selectLoading } from 'src/store/selectors';
 
 export const ContactPage = () => {
 	const { contactId } = useParams<{ contactId: Contact['id'] }>();

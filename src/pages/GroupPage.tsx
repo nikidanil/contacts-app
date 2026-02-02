@@ -5,9 +5,9 @@ import { GroupContactsCard } from 'src/components/GroupContactsCard';
 import { Empty } from 'src/components/Empty';
 import { ContactCard } from 'src/components/ContactCard';
 import { useAppDispatch, useAppSelector } from 'src/hooks/reduxHooks';
-import { selectContactsOnGroup, selectCurrentGroup } from 'src/store/selectors/contactsSelectors';
-import { selectError, selectLoading } from 'src/store/selectors/appSelectors';
+
 import { fetchGroupById } from 'src/store/actions/contactsActions/asyncActions';
+import { selectContactsOnGroup, selectCurrentGroup, selectError, selectLoading } from 'src/store/selectors';
 
 export const GroupPage = () => {
 	const { groupId } = useParams<{ groupId: string }>();

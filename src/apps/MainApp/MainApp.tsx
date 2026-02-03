@@ -1,14 +1,17 @@
+import { useEffect } from 'react';
 import './MainApp.scss';
 import { ThemeProvider } from 'react-bootstrap';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { Layout } from 'src/components/Layout';
 import { ContactListPage, GroupPage, ContactPage, FavoritListPage, GroupListPage } from 'src/pages';
-import { useGetContactsQuery } from 'src/redux/contacts';
-import { useGetGroupsQuery } from 'src/redux/groups';
+import { contactsStore } from 'src/store/contactsStore';
+import { groupsStore } from 'src/store/groupsStore';
 
 export const MainApp = () => {
-	useGetContactsQuery();
-	useGetGroupsQuery();
+	useEffect(() => {
+		contactsStore.get();
+		groupsStore.get();
+	}, []);
 
 	return (
 		<ThemeProvider breakpoints={['xxxl', 'xxl', 'xl', 'lg', 'md', 'sm', 'xs', 'xxs']} minBreakpoint='xxs'>

@@ -1,26 +1,22 @@
+import { observer } from 'mobx-react-lite';
+import { useEffect } from 'react';
 import { Col, Row } from 'react-bootstrap';
 import { useParams } from 'react-router-dom';
 import { ContactCard } from 'src/components/ContactCard';
 import { Empty } from 'src/components/Empty';
-import { useGetContactByIdQuery } from 'src/redux/contacts';
-import { Contact } from 'src/redux/contacts/api';
+import { contactsStore } from 'src/store/contactsStore';
+import { Contact } from 'src/store/types';
 
-export const ContactPage = () => {
+export const ContactPage = observer(() => {
 	const { contactId } = useParams<{ contactId: Contact['id'] }>();
-	const {
-		data: currentContact,
-		isLoading,
-		isError,
-	} = useGetContactByIdQuery(contactId || '', {
-		skip: !contactId,
-	});
+	const currentContact = contactsStore.currentContact;
 
-	if (isLoading) {
+	useEffect(() => {
+		if (contactId) contactsStore.getById(contactId);
+	}, [contactId]);
+
+	if (!contactId) {
 		return <div>Loading...</div>;
-	}
-
-	if (isError) {
-		return <div>Error</div>;
 	}
 
 	return (
@@ -28,4 +24,4 @@ export const ContactPage = () => {
 			<Col className={'mx-auto'}>{currentContact ? <ContactCard contact={currentContact} /> : <Empty />}</Col>
 		</Row>
 	);
-};
+});

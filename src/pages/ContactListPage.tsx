@@ -1,10 +1,16 @@
+import { observer } from 'mobx-react-lite';
 import { Col, Row } from 'react-bootstrap';
 import { ContactCard } from 'src/components/ContactCard';
 import { FilterForm } from 'src/components/FilterForm';
 import { useContactListFilters } from 'src/hooks/useContactListFilters';
+import { contactsStore } from 'src/store/contactsStore';
+import { groupsStore } from 'src/store/groupsStore';
 
-export const ContactListPage = () => {
-	const { filteredContacts, groups, onFilterSubmit } = useContactListFilters();
+export const ContactListPage = observer(() => {
+	const contacts = contactsStore.contacts;
+	const groups = groupsStore.groups;
+
+	const { filteredContacts, onFilterSubmit } = useContactListFilters(contacts, groups);
 
 	return (
 		<Row xxl={1}>
@@ -22,4 +28,4 @@ export const ContactListPage = () => {
 			</Col>
 		</Row>
 	);
-};
+});

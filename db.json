@@ -8,7 +8,7 @@
       "name": "Kali Murray",
       "phone": "980-665-1768",
       "photo": "/images/id-576-200-300.jpg",
-      "isFavorite": false
+      "isFavorite": true
     },
     {
       "id": "84465d40-ef7b-41c7-8de4-29e7fb4ddd21",
@@ -17,7 +17,7 @@
       "name": "Sydnee Langosh",
       "phone": "(371) 981-1787 x923",
       "photo": "/images/id-660-200-300.jpg",
-      "isFavorite": false
+      "isFavorite": true
     },
     {
       "id": "0fc3c0ea-0e30-439b-bf2d-393e044788b2",
@@ -71,7 +71,7 @@
       "name": "Lorena DuBuque",
       "phone": "282-417-0558 x896",
       "photo": "/images/id-732-200-300.jpg",
-      "isFavorite": false
+      "isFavorite": true
     },
     {
       "id": "33fdfec9-4278-4b8c-8fbd-f30cbde96e7b",
@@ -107,7 +107,7 @@
       "name": "Esmeralda Smitham",
       "phone": "1-935-199-5444",
       "photo": "/images/id-159-200-300.jpg",
-      "isFavorite": true
+      "isFavorite": false
     },
     {
       "id": "2a545508-7e95-4b8e-a827-603dbae0c81f",

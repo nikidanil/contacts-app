@@ -1,7 +1,7 @@
 import { Card, ListGroup, Button } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
-import { useUpdateContactMutation } from 'src/redux/contacts';
-import { Contact } from 'src/redux/contacts/api';
+import { contactsStore } from 'src/store/contactsStore';
+import { Contact } from 'src/store/types';
 
 interface ContactCardProps {
 	contact: Contact;
@@ -12,10 +12,8 @@ export const ContactCard = ({
 	contact: { photo, id, name, phone, birthday, address, isFavorite },
 	withLink,
 }: ContactCardProps) => {
-	const [updateContact] = useUpdateContactMutation();
-
 	const handleToggleFavorite = () => {
-		updateContact({ id, isFavorite: !isFavorite });
+		contactsStore.update(id, !isFavorite);
 	};
 
 	return (

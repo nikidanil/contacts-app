@@ -3,38 +3,36 @@ import { useParams } from 'react-router-dom';
 import { GroupContactsCard } from 'src/components/GroupContactsCard';
 import { Empty } from 'src/components/Empty';
 import { ContactCard } from 'src/components/ContactCard';
-import { useGetGroupByIdQuery } from 'src/redux/groups';
-import { useGetContactsQuery } from 'src/redux/contacts';
+import { groupsStore } from 'src/store/groupsStore';
+import { contactsStore } from 'src/store/contactsStore';
+import { useEffect } from 'react';
+import { observer } from 'mobx-react-lite';
 
-export const GroupPage = () => {
+export const GroupPage = observer(() => {
 	const { groupId } = useParams<{ groupId: string }>();
-	const {
-		data: group,
-		isLoading,
-		isError,
-	} = useGetGroupByIdQuery(groupId || '', {
-		skip: !groupId,
-	});
-	const { data: contacts = [] } = useGetContactsQuery(undefined, { skip: !group });
+	const currentGroup = groupsStore.currentGroup;
+	const contacts = contactsStore.contacts;
 
-	const contactsOnCurrentGroup = group ? contacts.filter((c) => group.contactIds.includes(c.id)) : [];
+	const contactsOnCurrentGroup = currentGroup
+		? contacts.filter((contact) => currentGroup.contactIds.includes(contact.id))
+		: [];
 
-	if (isLoading) {
+	useEffect(() => {
+		if (groupId) groupsStore.getById(groupId);
+	}, [groupId]);
+
+	if (!currentGroup) {
 		return <div>Loading...</div>;
-	}
-
-	if (isError) {
-		return <div>Error</div>;
 	}
 
 	return (
 		<Row className='g-4'>
-			{group ? (
+			{currentGroup ? (
 				<>
 					<Col xxl={12}>
 						<Row xxl={3}>
 							<Col className='mx-auto'>
-								<GroupContactsCard groupContacts={group} />
+								<GroupContactsCard groupContacts={currentGroup} />
 							</Col>
 						</Row>
 					</Col>
@@ -53,4 +51,4 @@ export const GroupPage = () => {
 			)}
 		</Row>
 	);
-};
+});

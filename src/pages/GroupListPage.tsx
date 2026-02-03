@@ -1,9 +1,10 @@
+import { observer } from 'mobx-react-lite';
 import { Col, Row } from 'react-bootstrap';
 import { GroupContactsCard } from 'src/components/GroupContactsCard';
-import { useGetGroupsQuery } from 'src/redux/groups';
+import { groupsStore } from 'src/store/groupsStore';
 
-export const GroupListPage = () => {
-	const { data: groups = [] } = useGetGroupsQuery();
+export const GroupListPage = observer(() => {
+	const groups = groupsStore.groups;
 
 	return (
 		<Row xxl={4}>
@@ -14,4 +15,4 @@ export const GroupListPage = () => {
 			))}
 		</Row>
 	);
-};
+});

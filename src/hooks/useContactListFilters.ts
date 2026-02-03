@@ -1,12 +1,8 @@
 import { useState, useCallback, useMemo } from 'react';
 import { FilterFormValues } from 'src/components/FilterForm';
-import { useGetContactsQuery } from 'src/redux/contacts';
-import { useGetGroupsQuery } from 'src/redux/groups';
+import { Contact, Group } from 'src/store/types';
 
-export const useContactListFilters = () => {
-	const { data: contacts = [] } = useGetContactsQuery();
-	const { data: groups = [] } = useGetGroupsQuery();
-
+export const useContactListFilters = (contacts: Contact[], groups: Group[]) => {
 	const [searchQuery, setSearchQuery] = useState('');
 	const [filterByGroupId, setFilterByGroupId] = useState<string | ''>('');
 
@@ -31,5 +27,5 @@ export const useContactListFilters = () => {
 		}
 	}, []);
 
-	return { filteredContacts, groups, onFilterSubmit };
+	return { filteredContacts, onFilterSubmit };
 };

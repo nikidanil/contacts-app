@@ -1,9 +1,10 @@
+import { observer } from 'mobx-react-lite';
 import { Col, Row } from 'react-bootstrap';
 import { ContactCard } from 'src/components/ContactCard';
-import { useGetContactsQuery } from 'src/redux/contacts';
+import { contactsStore } from 'src/store/contactsStore';
 
-export const FavoritListPage = () => {
-	const { data: contacts = [] } = useGetContactsQuery();
+export const FavoritListPage = observer(() => {
+	const contacts = contactsStore.contacts;
 	const favoriteContacts = contacts.filter((contact) => contact.isFavorite);
 
 	return (
@@ -15,4 +16,4 @@ export const FavoritListPage = () => {
 			))}
 		</Row>
 	);
-};
+});
